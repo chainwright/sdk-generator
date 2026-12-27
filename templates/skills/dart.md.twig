@@ -446,7 +446,7 @@ return Response(statusCode: 302, headers: {'Location': redirectUrl});
 // Step 2: Handle callback — exchange token for session
 final account = Account(adminClient);
 final session = await account.createSession(
-    userId: request.uri.queryParameters['userId']!,
+    tokenId: request.uri.queryParameters['tokenId']!,
     secret: request.uri.queryParameters['secret']!,
 );
 // Set session cookie as above

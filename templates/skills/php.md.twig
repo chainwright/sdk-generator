@@ -343,7 +343,7 @@ header('Location: ' . $redirectUrl);
 
 // Step 2: Handle callback — exchange token for session
 $account = new Account($adminClient);
-$session = $account->createSession($_GET['userId'], $_GET['secret']);
+$session = $account->createSession($_GET['tokenId'], $_GET['secret']);
 
 setcookie('a_session_[PROJECT_ID]', $session['secret'], [
     'httpOnly' => true, 'secure' => true, 'sameSite' => 'strict',

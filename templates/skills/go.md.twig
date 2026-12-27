@@ -405,7 +405,7 @@ http.HandleFunc("/oauth", func(w http.ResponseWriter, r *http.Request) {
 // Step 2: Handle callback — exchange token for session
 http.HandleFunc("/oauth/success", func(w http.ResponseWriter, r *http.Request) {
     svc := account.New(adminClient)
-    session, err := svc.CreateSession(r.URL.Query().Get("userId"), r.URL.Query().Get("secret"))
+    session, err := svc.CreateSession(r.URL.Query().Get("tokenId"), r.URL.Query().Get("secret"))
     if err != nil {
         http.Error(w, err.Error(), http.StatusBadRequest)
         return

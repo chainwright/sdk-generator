@@ -347,10 +347,10 @@ app.MapGet("/oauth", async () =>
 });
 
 // Step 2: Handle callback — exchange token for session
-app.MapGet("/oauth/success", async (HttpContext ctx, string userId, string secret) =>
+app.MapGet("/oauth/success", async (HttpContext ctx, string tokenId, string secret) =>
 {
     var account = new Account(adminClient);
-    var session = await account.CreateSession(userId, secret);
+    var session = await account.CreateSession(tokenId, secret);
 
     ctx.Response.Cookies.Append("a_session_[PROJECT_ID]", session.Secret, new CookieOptions
     {

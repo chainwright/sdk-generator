@@ -139,10 +139,10 @@ async function oauthLogin(provider: OAuthProvider) {
     // Extract credentials from the redirect URL
     const url = new URL(result.url);
     const secret = url.searchParams.get('secret');
-    const userId = url.searchParams.get('userId');
+    const tokenId = url.searchParams.get('tokenId');
 
     // Create session with the OAuth credentials
-    await account.createSession({ userId, secret });
+    await account.createSession({ tokenId, secret });
 }
 
 // Usage
@@ -645,7 +645,7 @@ app.get('/oauth', async (req, res) => {
 app.get('/oauth/success', async (req, res) => {
     const account = new Account(adminClient);
     const session = await account.createSession({
-        userId: req.query.userId,
+        tokenId: req.query.tokenId,
         secret: req.query.secret,
     });
 

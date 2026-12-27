@@ -360,7 +360,7 @@ end
 get '/oauth/success' do
     account = Account.new(admin_client)
     session = account.create_session(
-        user_id: params[:userId],
+        token_id: params[:tokenId],
         secret: params[:secret]
     )
 

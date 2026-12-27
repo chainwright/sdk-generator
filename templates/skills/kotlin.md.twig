@@ -492,7 +492,7 @@ get("/oauth") {
 get("/oauth/success") {
     val account = Account(adminClient)
     val session = account.createSession(
-        userId = call.parameters["userId"]!!,
+        tokenId = call.parameters["tokenId"]!!,
         secret = call.parameters["secret"]!!,
     )
 

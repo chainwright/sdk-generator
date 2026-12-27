@@ -420,11 +420,11 @@ app.get("oauth") { req async throws -> Response in
 
 // Step 2: Handle callback — exchange token for session
 app.get("oauth", "success") { req async throws -> Response in
-    let userId = try req.query.get(String.self, at: "userId")
+    let tokenId = try req.query.get(String.self, at: "tokenId")
     let secret = try req.query.get(String.self, at: "secret")
 
     let account = Account(adminClient)
-    let session = try await account.createSession(userId: userId, secret: secret)
+    let session = try await account.createSession(tokenId: tokenId, secret: secret)
 
     let response = Response(status: .ok, body: .init(string: "{\"success\": true}"))
     response.cookies["a_session_[PROJECT_ID]"] = HTTPCookies.Value(

@@ -366,7 +366,7 @@ def oauth():
 @app.get('/oauth/success')
 def oauth_success():
     account = Account(admin_client)
-    session = account.create_session(request.args['userId'], request.args['secret'])
+    session = account.create_session(request.args['tokenId'], request.args['secret'])
 
     resp = make_response(jsonify({'success': True}))
     resp.set_cookie('a_session_[PROJECT_ID]', session['secret'],
