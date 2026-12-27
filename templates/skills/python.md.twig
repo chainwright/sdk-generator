@@ -324,9 +324,9 @@ def login():
 
     # Cookie name must be a_session_<PROJECT_ID>
     resp = make_response(jsonify({'success': True}))
-    resp.set_cookie('a_session_[PROJECT_ID]', session['secret'],
+    resp.set_cookie('a_session_[PROJECT_ID]', session.secret,
                     httponly=True, secure=True, samesite='Strict',
-                    expires=session['expire'], path='/')
+                    expires=session.expire, path='/')
     return resp
 ```
 
@@ -369,9 +369,9 @@ def oauth_success():
     session = account.create_session(request.args['tokenId'], request.args['secret'])
 
     resp = make_response(jsonify({'success': True}))
-    resp.set_cookie('a_session_[PROJECT_ID]', session['secret'],
+    resp.set_cookie('a_session_[PROJECT_ID]', session.secret,
                     httponly=True, secure=True, samesite='Strict',
-                    expires=session['expire'], path='/')
+                    expires=session.expire, path='/')
     return resp
 ```
 
